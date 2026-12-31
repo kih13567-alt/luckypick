@@ -1,0 +1,49 @@
+name: LuckyPick Zero-Token Collector & Pages Deploy
+
+on:
+  schedule:
+    # 08:30, 14:30, 20:30 KST (UTC+9) — 0 LLM tokens consumed!
+    - cron: "30 23 * * *"
+    - cron: "30 5 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  collect-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+      - run: npm ci
+      - name: Run 0-token incremental giveaway discovery
+        env:
+          LUCKYPICK_AGENT: github-actions
+          LUCKYPICK_URL: ${{ secrets.LUCKYPICK_URL }}
+          LUCKYPICK_SYNC_TOKEN: ${{ secrets.LUCKYPICK_SYNC_TOKEN }}
+        run: node scripts/sync.js --out src/initial.json
+      - name: Build Worker & GitHub Pages bundles
+        run: npm run build
+      - name: Commit refreshed giveaway snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet src/initial.json; then
+            git add src/initial.json
+            git commit -m "chore(data): auto-sync giveaways [skip ci]"
+            git push
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/pages
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4

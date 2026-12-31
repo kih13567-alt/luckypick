@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>럭키픽 · 무료 경품 탐색</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand"><i data-icon="Gift"></i>럭키픽</div>
+        <nav>
+          <button data-tab="0" class="on">이벤트 탐색</button
+          ><button data-tab="1">저장함</button
+          ><button data-tab="2">응모 기록</button>
+        </nav>
+        <div class="tools">
+          <a
+            id="signIn"
+            hidden
+            href="/signin-with-chatgpt?return_to=/"
+            target="_top"
+            >로그인</a
+          ><button id="refresh">
+            <i data-icon="RefreshCw"></i><span>새로고침</span></button
+          ><button id="settings" aria-label="수집 상태">
+            <i data-icon="Settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div class="copy">
+          <div class="location">
+            <i data-icon="MapPin"></i> 제주특별자치도 기준
+          </div>
+          <h1>무료 경품 이벤트</h1>
+          <div id="stats">이벤트를 불러오는 중입니다.</div>
+        </div>
+        <div id="art"></div>
+      </section>
+      <section class="controls">
+        <div id="categories"></div>
+        <div class="tools">
+          <label id="find"
+            ><i data-icon="Search"></i
+            ><input
+              id="search"
+              type="search"
+              placeholder="경품, 주최사 검색"
+              aria-label="경품, 주최사 검색" /></label
+          ><button id="filter">
+            <i data-icon="SlidersHorizontal"></i>필터
+          </button>
+        </div>
+      </section>
+      <section class="sourcebar">
+        <div class="pickers">
+          <select id="sourcePick" aria-label="수집 사이트"></select>
+          <select id="channelPick" aria-label="응모 플랫폼"></select>
+          <select id="shipPick" aria-label="배송 조건"></select>
+        </div>
+        <div class="tools">
+          <button id="ytSearch"><b class="yt">▶</b> 유튜브 검색</button>
+          <button id="watch">
+            <i data-icon="ClipboardList"></i> 당첨 확인 <span id="found"></span>
+          </button>
+        </div>
+      </section>
+      <div id="matches"></div>
+      <div class="row heading">
+        <h2 id="count">이벤트</h2>
+        <select id="sort" aria-label="정렬">
+          <option>추천순</option>
+          <option>마감 임박순</option>
+          <option>쉬운 순</option>
+          <option>금액 높은 순</option>
+        </select>
+      </div>
+      <section id="list"></section>
+      <footer id="foot"></footer>
+    </main>
+    <dialog id="modal"><div id="inside"></div></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

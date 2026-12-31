@@ -1,0 +1,1 @@
+CREATE TABLE writer_challenge (id INTEGER PRIMARY KEY, nonce TEXT NOT NULL, issued INTEGER NOT NULL);
